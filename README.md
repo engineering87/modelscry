@@ -1,3 +1,7 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="modelscry logo" width="150"/>
+
 # modelscry
 
 *Scry what model is really behind that endpoint.*
@@ -8,6 +12,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Spec](https://img.shields.io/badge/spec-0.1.0--draft-orange)](spec/SIGNATURE_SPEC.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
+
+</div>
 
 ## The problem
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="t d">
+  <title id="t">modelscry wordmark</title>
+  <desc id="d">The modelscry orb next to the project name.</desc>
+  <g transform="translate(10,10) scale(0.39)">
+    <path d="M170 434 Q256 470 342 434 L322 400 Q256 424 190 400 Z" fill="#2D3A5F"/>
+    <rect x="150" y="446" width="212" height="18" rx="9" fill="#24314A"/>
+    <circle cx="256" cy="236" r="158" fill="#F4F7FB" stroke="#2D3A5F" stroke-width="12"/>
+    <g>
+      <rect x="164" y="150" width="26" height="172" rx="8" fill="#0F6E56"/>
+      <rect x="200" y="186" width="26" height="136" rx="8" fill="#12876A"/>
+      <rect x="236" y="212" width="26" height="110" rx="8" fill="#1D9E75"/>
+      <rect x="272" y="238" width="26" height="84"  rx="8" fill="#3FB98E"/>
+      <rect x="308" y="258" width="26" height="64"  rx="8" fill="#6FCDA9"/>
+      <rect x="344" y="274" width="26" height="48"  rx="8" fill="#A3E0C6"/>
+    </g>
+    <rect x="152" y="322" width="230" height="8" rx="4" fill="#2D3A5F"/>
+    <path d="M158 156 Q196 106 258 96" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+    <path d="M392 96 l7 20 20 7 -20 7 -7 20 -7 -20 -20 -7 20 -7 Z" fill="#EF9F27"/>
+  </g>
+  <text x="235" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="86" font-weight="600" fill="#2D3A5F">model<tspan fill="#1D9E75">scry</tspan></text>
+  <text x="238" y="176" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#5F6B85">behavioral signatures for LLM serving configurations</text>
+</svg>
