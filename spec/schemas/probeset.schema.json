@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "Probe": {
+      "description": "Spec section 4.2.",
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/ProbeCategory"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "max_tokens": {
+          "default": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "messages": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Messages",
+          "type": "array"
+        },
+        "record": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Record",
+          "type": "array"
+        },
+        "weight": {
+          "default": 1.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "messages"
+      ],
+      "title": "Probe",
+      "type": "object"
+    },
+    "ProbeCategory": {
+      "enum": [
+        "next_token",
+        "greedy_span",
+        "edge_case"
+      ],
+      "title": "ProbeCategory",
+      "type": "string"
+    }
+  },
+  "description": "Spec section 4.1.",
+  "properties": {
+    "content_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "probe_set_version": {
+      "title": "Probe Set Version",
+      "type": "string"
+    },
+    "probes": {
+      "items": {
+        "$ref": "#/$defs/Probe"
+      },
+      "title": "Probes",
+      "type": "array"
+    },
+    "spec_version": {
+      "default": "0.1.0",
+      "title": "Spec Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "probe_set_version",
+    "probes"
+  ],
+  "title": "ProbeSet",
+  "type": "object"
+}

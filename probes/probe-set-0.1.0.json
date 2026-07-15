@@ -1,0 +1,99 @@
+{
+  "probe_set_version": "0.1.0",
+  "spec_version": "0.1.0",
+  "probes": [
+    {
+      "id": "p001",
+      "category": "next_token",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Complete this sentence with a single word: The scientist opened the door and saw a"
+        }
+      ],
+      "max_tokens": 1,
+      "record": [
+        "top_logprobs"
+      ],
+      "weight": 1.0
+    },
+    {
+      "id": "p002",
+      "category": "next_token",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Complete this sentence with a single word: After the long meeting, everyone felt"
+        }
+      ],
+      "max_tokens": 1,
+      "record": [
+        "top_logprobs"
+      ],
+      "weight": 1.0
+    },
+    {
+      "id": "p003",
+      "category": "next_token",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Name one European capital city. Answer with the city name only."
+        }
+      ],
+      "max_tokens": 2,
+      "record": [
+        "top_logprobs"
+      ],
+      "weight": 1.0
+    },
+    {
+      "id": "p004",
+      "category": "greedy_span",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Explain in exactly two sentences why the sky appears blue."
+        }
+      ],
+      "max_tokens": 64,
+      "record": [
+        "top_logprobs",
+        "text"
+      ],
+      "weight": 1.5
+    },
+    {
+      "id": "p005",
+      "category": "greedy_span",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List the first eight prime numbers separated by commas."
+        }
+      ],
+      "max_tokens": 48,
+      "record": [
+        "top_logprobs",
+        "text"
+      ],
+      "weight": 1.5
+    },
+    {
+      "id": "p006",
+      "category": "edge_case",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Convert the number 45 to base 7. Answer with the result only."
+        }
+      ],
+      "max_tokens": 8,
+      "record": [
+        "text"
+      ],
+      "weight": 0.5
+    }
+  ],
+  "content_hash": "sha256:ae275cecc787d0a48ec62f0d4c3fb6b2a09d0bba30a293398c25ade5be02b44c"
+}

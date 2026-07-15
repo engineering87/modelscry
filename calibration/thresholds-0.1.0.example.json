@@ -1,0 +1,7 @@
+{
+  "probe_set_version": "0.1.0",
+  "evidence_level": "L1",
+  "t_same": 0.05,
+  "t_diff": 0.20,
+  "calibration_dataset": "placeholder: development values, not backed by a published calibration dataset, nonconforming per spec 7.3"
+}

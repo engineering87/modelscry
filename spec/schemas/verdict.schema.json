@@ -1,0 +1,268 @@
+{
+  "$defs": {
+    "EvidenceLevel": {
+      "enum": [
+        "L1",
+        "L0"
+      ],
+      "title": "EvidenceLevel",
+      "type": "string"
+    },
+    "ModelReference": {
+      "description": "Spec section 3.",
+      "properties": {
+        "engine": {
+          "default": "unknown",
+          "title": "Engine",
+          "type": "string"
+        },
+        "engine_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine Version"
+        },
+        "family": {
+          "title": "Family",
+          "type": "string"
+        },
+        "observed_as": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed As"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "precision": {
+          "$ref": "#/$defs/Precision",
+          "default": "unknown"
+        },
+        "variant": {
+          "title": "Variant",
+          "type": "string"
+        },
+        "weights_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Hash"
+        },
+        "weights_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Uri"
+        }
+      },
+      "required": [
+        "family",
+        "variant"
+      ],
+      "title": "ModelReference",
+      "type": "object"
+    },
+    "Outcome": {
+      "enum": [
+        "confirmed",
+        "refuted",
+        "inconclusive",
+        "unknown_model"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "Precision": {
+      "enum": [
+        "fp32",
+        "fp16",
+        "bf16",
+        "fp8",
+        "int8",
+        "q8_0",
+        "q6_k",
+        "q5_k_m",
+        "q5_k_s",
+        "q4_k_m",
+        "q4_k_s",
+        "q4_0",
+        "q3_k_m",
+        "q2_k",
+        "awq-4bit",
+        "gptq-4bit",
+        "nvfp4",
+        "mxfp4",
+        "unknown"
+      ],
+      "title": "Precision",
+      "type": "string"
+    },
+    "ProvenanceGrade": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ],
+      "title": "ProvenanceGrade",
+      "type": "string"
+    },
+    "Thresholds": {
+      "description": "Spec section 7.3. Shipped as a calibration artifact, never hardcoded.",
+      "properties": {
+        "calibration_dataset": {
+          "title": "Calibration Dataset",
+          "type": "string"
+        },
+        "evidence_level": {
+          "$ref": "#/$defs/EvidenceLevel"
+        },
+        "probe_set_version": {
+          "title": "Probe Set Version",
+          "type": "string"
+        },
+        "t_diff": {
+          "title": "T Diff",
+          "type": "number"
+        },
+        "t_same": {
+          "title": "T Same",
+          "type": "number"
+        }
+      },
+      "required": [
+        "probe_set_version",
+        "evidence_level",
+        "t_same",
+        "t_diff",
+        "calibration_dataset"
+      ],
+      "title": "Thresholds",
+      "type": "object"
+    }
+  },
+  "description": "Spec section 8.",
+  "properties": {
+    "aggregate_distance": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Aggregate Distance"
+    },
+    "best_match": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "best_match_grade": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProvenanceGrade"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "claim": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelReference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evidence_level": {
+      "$ref": "#/$defs/EvidenceLevel"
+    },
+    "generated_on": {
+      "title": "Generated On",
+      "type": "string"
+    },
+    "mode": {
+      "title": "Mode",
+      "type": "string"
+    },
+    "outcome": {
+      "$ref": "#/$defs/Outcome"
+    },
+    "probe_set_version": {
+      "title": "Probe Set Version",
+      "type": "string"
+    },
+    "probes_used": {
+      "default": 0,
+      "title": "Probes Used",
+      "type": "integer"
+    },
+    "signature_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Signature Refs",
+      "type": "array"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/Thresholds"
+    }
+  },
+  "required": [
+    "mode",
+    "outcome",
+    "evidence_level",
+    "thresholds",
+    "probe_set_version",
+    "generated_on"
+  ],
+  "title": "Verdict",
+  "type": "object"
+}

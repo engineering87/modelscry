@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modelscry"
+version = "0.1.0"
+description = "Scry what model is really behind that endpoint: verify and identify LLM serving configurations from behavioral signatures"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Francesco Del Re" }]
+keywords = ["llm", "fingerprinting", "verification", "inference", "quantization"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["pydantic>=2.7", "typer>=0.12", "httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+modelscry = "modelscry.cli:app"
+scry = "modelscry.cli:app"
+
+[project.urls]
+Repository = "https://github.com/engineering87/modelscry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modelscry"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

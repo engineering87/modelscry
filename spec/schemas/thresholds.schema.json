@@ -1,0 +1,43 @@
+{
+  "$defs": {
+    "EvidenceLevel": {
+      "enum": [
+        "L1",
+        "L0"
+      ],
+      "title": "EvidenceLevel",
+      "type": "string"
+    }
+  },
+  "description": "Spec section 7.3. Shipped as a calibration artifact, never hardcoded.",
+  "properties": {
+    "calibration_dataset": {
+      "title": "Calibration Dataset",
+      "type": "string"
+    },
+    "evidence_level": {
+      "$ref": "#/$defs/EvidenceLevel"
+    },
+    "probe_set_version": {
+      "title": "Probe Set Version",
+      "type": "string"
+    },
+    "t_diff": {
+      "title": "T Diff",
+      "type": "number"
+    },
+    "t_same": {
+      "title": "T Same",
+      "type": "number"
+    }
+  },
+  "required": [
+    "probe_set_version",
+    "evidence_level",
+    "t_same",
+    "t_diff",
+    "calibration_dataset"
+  ],
+  "title": "Thresholds",
+  "type": "object"
+}

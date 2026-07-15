@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "modelscry: an open signature format for verifying LLM serving configurations"
+message: "If you use this software or the signature specification, please cite it as below."
+type: software
+authors:
+  - family-names: "Del Re"
+    given-names: "Francesco"
+repository-code: "https://github.com/engineering87/modelscry"
+license: MIT
+version: 0.1.0
+date-released: 2026-07-15
+keywords:
+  - large language models
+  - fingerprinting
+  - verifiable inference
+  - quantization
